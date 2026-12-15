@@ -18,14 +18,16 @@ Mayur Gadakh
 
 Hi team,
 
-- Live URL: <VERCEL_URL>
+- Live URL: https://hex-three-wine.vercel.app/
 - GitHub: https://github.com/mayurgadakh/hex
 
-Summary: header (mega menu + mobile drawer), ROI calculator, lead form and footer are built to the Figma and responsive from 360 to 1920px. The form writes to HubSpot, a Google Sheet and a Resend email, then offers Cal.com booking. <UPDATE: one line on what is incomplete, e.g. calendar is a Cal.com embed rather than a custom slot UI; no retry queue.>
+Summary: header (mega menu + mobile drawer), ROI calculator, lead form and footer are built to the Figma and responsive from 360 to 1920px. The form writes to HubSpot, a Google Sheet and a Resend email, then offers Cal.com booking. Known gaps: the calendar step is a Cal.com embed rather than a custom slot picker, there is no retry queue or CAPTCHA (listed in the security report), and the ROI card, which is a flattened image in the Figma, was matched by measurement rather than from design tokens.
 
 Note: the provided ROI workbook has a tab-name mismatch in its formulas (details and a side-by-side table in the process document); I implemented the intended logic.
 
-Attached: Security report, Performance report, Process & methodology document.
+Lighthouse on the live URL: 100 / 100 / 100 / 100 on mobile and desktop (Performance, Accessibility, Best Practices, SEO).
+
+Attached (also in the repo under docs/): SECURITY.md (self-score 34/45), PERFORMANCE.md with Lighthouse reports and screenshots, PROCESS.md (methodology, ROI verification on 1,144 input combinations, disclosures).
 
 I confirm all credentials used are test accounts under my control.
 

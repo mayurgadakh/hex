@@ -25,5 +25,9 @@ Scope: this repository and its Vercel deployment. Scores are 0–5. Everything m
 - **Fixed:** secrets out of repo and history, server-side validation, HTML-escaping in email, formula-injection guard, origin check, rate limiting, security headers, generic errors, `X-Powered-By` removal.
 - **Knowingly accepted (time-boxed):** CAPTCHA, nonce CSP, consent checkbox, constant-time secret comparison, retry queue.
 
-## Not yet verified
-Headers and behaviour have **not** yet been re-checked on the deployed Vercel URL (only on the local production build). To do after deploy: `curl -I <url>` and one live end-to-end submission.
+## Verified on the deployed URL (15 Dec 2026)
+Against https://hex-three-wine.vercel.app: `GET /api/lead` -> 405; `POST` with a foreign or missing `Origin` -> 403; a bad body (free email, empty fields) -> 422 with field errors; response headers include the CSP, HSTS (2 years, preload), X-Frame-Options DENY, nosniff, Referrer-Policy and Permissions-Policy, and no `X-Powered-By`; none of the five secret values (HubSpot, Resend, Sheet secret and URL, Upstash) appears in any client JS/CSS bundle. The production CSP has no `unsafe-eval` (it is added only when `NODE_ENV` is not production, because React's dev tooling needs it).
+
+## Not verified on the live site
+- **A live end-to-end submission.** The deployed notification address is the Hexanovate inbox, so I did not submit the live form. The full flow (HubSpot contact, Sheet row, Resend email, Cal.com embed) was exercised against the production build locally with the notification redirected to my own address, and each integration was tested against its real account.
+- Rate limiting was verified (5 allowed, 6th and 7th -> 429) locally, not repeated on the live URL.

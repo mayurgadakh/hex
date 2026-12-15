@@ -16,7 +16,7 @@ Built in the brief's priority order (P0 → P3), using Claude Code for scaffoldi
 - **CSS-only animation** (marquee, menu transitions) — no Framer Motion/GSAP.
 - **No database.** HubSpot + the Sheet + the notification email are the durable stores; a DB would add a fourth system with no consumer.
 - **Upstash Redis** only for rate limiting (serverless functions have no shared memory).
-- `next/font` for Inter and Be Vietnam Pro (self-hosted, `display: swap`).
+- `next/font` for Inter, Be Vietnam Pro and Roboto (self-hosted, `display: swap`).
 
 ## 3. Integration architecture
 Browser → `POST /api/lead` (Vercel Node function). No third-party call is made from the browser; no secret has a `NEXT_PUBLIC_` prefix.
@@ -59,7 +59,7 @@ How verified: formulas read from the `.xlsx`; the "fixed" column was computed by
 Display rounding: values are shown to whole rupees with Indian digit grouping (as in the Figma ₹0); calculations use full precision. Slabs are marginal (matches the sheet's `MIN/MAX` formula).
 
 ## 7. Assumptions
-- Figma had no mobile/tablet frames for this page; breakpoints are my decisions (drawer < 1024px, form stacks < 768px, CTA pair shown ≥ 1180px).
+- Figma had no mobile/tablet frames for this page; breakpoints are my decisions (drawer < 1024px, form stacks < 768px, secondary CTA shown ≥ 1200px).
 - Sticky header (design implies a floating pill).
 - Logo: exported from Figma as SVG (`public/logo.svg`) and used in the header, form panel and footer; the design shows a blank white pill in the header/footer, so the logo sits inside it. Client logos in the marquee are placeholder text.
 - Dropdown options for "Solution Required" / "No. of Documents" and menu/footer link labels beyond those visible in Figma are invented.
@@ -75,7 +75,7 @@ Display rounding: values are shown to whole rupees with Indian digit grouping (a
 - **No CAPTCHA** (honeypot + rate limit only). Finish: Cloudflare Turnstile.
 - **CSP uses `'unsafe-inline'`** for scripts/styles (no nonce middleware). Finish: nonce-based CSP.
 - **No consent line/checkbox** on the form (not in the Figma design; adding one needs design sign-off).
-- **Accessibility** not audited with a screen reader; keyboard paths tested programmatically only for the mega menu.
+- **Accessibility**: Lighthouse scores 100 (mobile and desktop) and the ROI tooltip, dropdowns and mega menu are keyboard-operable, but I did not test with a screen reader.
 - **Pixel fidelity** matched from Figma text styles and the frame render; the calculator card's inner sizes are estimated from the render, and the small menu pointer arrow is not drawn.
 - Lighthouse / performance numbers: see `PERFORMANCE.md` (measured on the deployed URL).
 
