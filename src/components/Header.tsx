@@ -49,16 +49,16 @@ export default function Header() {
       <nav ref={navRef} aria-label="Primary" className={`mx-auto flex h-14 max-w-[1152px] items-center justify-between rounded-full border border-white/70 bg-white/70 pl-5 pr-2 backdrop-blur-md transition-shadow duration-300 ${stuck ? "shadow-pop" : "shadow-card"}`}>
         <a href="#top" className="shrink-0 rounded-full" aria-label="KlearStack home"><Logo className="h-8 w-[136px] sm:h-11 sm:w-[186px]" /></a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden min-w-0 items-center lg:flex">
           {MENUS.map((m) => {
             const isOpen = open === m.label, isActive = active === m.label, hasMenu = !!(m.items || m.mega);
             return (
               <li key={m.label} className="relative" onMouseEnter={() => hasMenu && hoverOpen(m.label)} onMouseLeave={() => hasMenu && hoverClose()}>
                 <button type="button" aria-haspopup={hasMenu || undefined} aria-expanded={hasMenu ? isOpen : undefined}
                   onClick={() => (hasMenu ? setOpen(isOpen ? null : m.label) : pick(m.label))}
-                  className={`group relative flex items-center gap-1 rounded-full px-3 py-2 text-[13px] transition-colors ${isActive || isOpen ? "font-semibold text-amber" : "font-normal text-black hover:font-semibold hover:text-amber"}`}>
-                  {m.label}{hasMenu && <Caret open={isOpen} size={14} />}
-                  <span className={`absolute inset-x-3 -bottom-0.5 h-0.5 origin-left rounded bg-current transition-transform duration-200 ${isActive || isOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+                  className={`group relative flex items-center gap-1 rounded-full px-2 py-2 text-[13px] transition-colors ${isActive || isOpen ? "font-semibold text-amber" : "font-normal text-black hover:font-semibold hover:text-amber"}`}>
+                  <span className="inline-grid"><span className="col-start-1 row-start-1">{m.label}</span><span aria-hidden="true" className="invisible col-start-1 row-start-1 font-semibold">{m.label}</span></span>{hasMenu && <Caret open={isOpen} size={14} />}
+                  <span className={`absolute inset-x-2 -bottom-0.5 h-0.5 origin-left rounded bg-current transition-transform duration-200 ${isActive || isOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
                 </button>
                 {isOpen && m.items && (
                   <div className="pop-in absolute left-0 top-full mt-3 w-52 rounded-2xl bg-white p-2 shadow-pop ring-1 ring-black/5">
@@ -94,7 +94,7 @@ export default function Header() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a href="#demo" className="hidden whitespace-nowrap h-12 items-center rounded-full border-[1.5px] border-brand bg-white px-6 text-[15px] font-semibold text-brand-dark transition-colors hover:bg-brand hover:text-white min-[1180px]:inline-flex min-[1180px]:items-center min-[1180px]:gap-2">Try it for Free <Arrow /></a>
+          <a href="#demo" className="group hidden whitespace-nowrap h-12 items-center rounded-full border-[1.5px] border-brand bg-white px-6 text-[15px] font-semibold text-brand-dark transition-colors hover:bg-brand hover:text-white min-[1200px]:inline-flex min-[1200px]:items-center min-[1200px]:gap-2">Try it for Free <ArrowRight className="group-hover:brightness-0 group-hover:invert" /></a>
           <a href="#demo" className="btn-primary inline-flex items-center gap-2 h-12 whitespace-nowrap rounded-full px-4 text-[13px] font-semibold sm:px-6 sm:text-[16px]"><span className="sm:hidden">Free Demo</span><span className="hidden sm:inline">Get Free Demo</span> <Arrow /></a>
           <button type="button" className="grid h-10 w-10 place-items-center rounded-full text-ink hover:bg-white lg:hidden" aria-label="Open menu" aria-expanded={drawer} aria-controls="mobile-drawer" onClick={() => setDrawer(true)}>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
