@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div id="top" className="bg-gradient-to-b from-[#edf5ff] via-[#e6f1ff] to-[#edf5ff]">
+    <div id="top" className="bg-page">
       <Header />
       <main>
         <h1 className="sr-only">KlearStack — Document AI with fraud, compliance and audit checks built in</h1>

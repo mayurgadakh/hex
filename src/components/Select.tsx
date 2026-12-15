@@ -2,9 +2,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Caret } from "./icons";
 
-type Props = { label: string; value: string; options: string[]; onChange: (v: string) => void; onBlur?: () => void; error?: string | null; placeholder: string; id?: string; className?: string; compact?: boolean };
+type Props = { label: string; value: string; options: string[]; onChange: (v: string) => void; onBlur?: () => void; error?: string | null; placeholder: string; id?: string; className?: string; compact?: boolean; notch?: "sm" | "lg"; solid?: boolean };
 
-export default function Select({ label, value, options, onChange, onBlur, error, placeholder, id, className = "", compact }: Props) {
+export default function Select({ label, value, options, onChange, onBlur, error, placeholder, id, className = "", compact, notch, solid }: Props) {
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
@@ -15,7 +15,7 @@ export default function Select({ label, value, options, onChange, onBlur, error,
     document.addEventListener("mousedown", h); return () => document.removeEventListener("mousedown", h);
   }, [open, onBlur]);
 
-  const choose = (v: string) => { onChange(v); setOpen(false); onBlur?.(); };
+  const choose = (v: string) => { onChange(v); setOpen(false); };
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") { setOpen(false); return; }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!open) { setOpen(true); setHi(Math.max(0, options.indexOf(value))); } else setHi((h) => (h + (e.key === "ArrowDown" ? 1 : -1) + options.length) % options.length); }
@@ -25,11 +25,13 @@ export default function Select({ label, value, options, onChange, onBlur, error,
 
   return (
     <div ref={ref} className={`relative ${className}`}>
+      <div className={notch ? `fld ${notch === "lg" ? "fld-lg" : ""}` : ""}>
       <button type="button" id={id} role="combobox" aria-label={label} aria-expanded={open} aria-controls={listId} aria-haspopup="listbox" aria-invalid={!!error} aria-describedby={error ? errId : undefined}
         onClick={() => { setOpen((o) => !o); setHi(Math.max(0, options.indexOf(value))); }} onKeyDown={onKey}
-        className={`flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-4 text-left text-[14px] transition-colors hover:border-brand/60 ${compact ? "h-10 bg-[#f1f5f9]" : "h-[52px]"} ${error ? "border-red-500" : "border-slate-200"} ${value ? "text-ink" : "text-body"}`}>
-        <span className="truncate">{value || placeholder}</span><span className="text-brand"><Caret open={open} /></span>
+        className={`flex w-full items-center justify-between rounded-lg border bg-white px-4 text-left text-[14px] transition-colors ${compact ? "h-[38px] rounded-xl bg-[#f8fafc] font-semibold" : "h-12 rounded-lg pl-5 pr-[19px] text-[15px]"} ${compact ? (error ? "border-red-500" : "border-slate-200") : solid ? "fld-solid" : "fld-input"} ${value ? "text-ink" : "text-body"}`}>
+        <span className="min-w-0 flex-1 truncate">{value || placeholder}</span><span className={compact ? "text-slate-500" : "text-brand"}><Caret open={open} /></span>
       </button>
+      </div>
       {open && (
         <ul id={listId} role="listbox" aria-label={label} className="pop-in absolute left-0 right-0 z-30 mt-1 max-h-60 overflow-auto rounded-xl bg-white p-1 shadow-pop ring-1 ring-black/5">
           {options.map((o, i) => (

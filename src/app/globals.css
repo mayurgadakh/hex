@@ -4,6 +4,7 @@
   --color-page: #edf5ff;
   --color-brand: #1873de;
   --color-brand-dark: #11529e;
+  --color-sky: #3e93fc;
   --color-brand-deep: #0053b5;
   --color-amber: #d99723;
   --color-ink: #132333;
@@ -16,14 +17,26 @@
 }
 
 html { scroll-behavior: smooth; }
+button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="radio"]:not(:disabled), [role="option"], summary, select, label[for], input[type="range"] { cursor: pointer; }
+button:disabled, [role="radio"]:disabled { cursor: not-allowed; }
 body { background: var(--color-page); color: var(--color-body); font-family: var(--font-sans); overflow-x: hidden; }
-:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 
-.btn-primary { background: linear-gradient(180deg, #1873de, #11529e); color: #fff; transition: transform .2s, box-shadow .2s, filter .2s; }
+.btn-primary { background: linear-gradient(229deg, #1873de 0%, #11529e 100%); color: #fff; transition: transform .2s, box-shadow .2s, filter .2s; }
 .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -6px rgba(24,115,222,.55); filter: brightness(1.06); }
 .btn-primary:active { transform: translateY(0); }
 .btn-primary .arrow { transition: transform .2s; }
 .btn-primary:hover .arrow { transform: translateX(4px); }
+
+/* Form fields — Figma: gradient border fading in from the left + folded "tail" under the left edge */
+.fld { position: relative; }
+.fld > input, .fld > textarea { display: block; }
+.fld > input, .fld > textarea, .fld > button { position: relative; z-index: 1; }
+.fld::after { content: ""; position: absolute; left: 0; top: 100%; width: 33px; height: 8px; background: linear-gradient(90deg, #96c0f5, #d9eaff); clip-path: polygon(0 0, 100% 0, 100% 100%); pointer-events: none; }
+.fld-lg::after { height: 17px; }
+.fld-input { border: 1px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, rgba(162,205,255,0) 0%, #a2cdff 100%) border-box; }
+.fld-solid { border: 1px solid #a2cdff; background: #fff; }
+.fld-input[aria-invalid="true"], .fld-solid[aria-invalid="true"] { background: #fff; border-color: #ef4444; }
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee-track { display: flex; width: max-content; animation: marquee 22s linear infinite; will-change: transform; }
@@ -32,9 +45,9 @@ body { background: var(--color-page); color: var(--color-body); font-family: var
 @keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
 .pop-in { animation: pop-in .18s ease-out; }
 
-input[type="range"].slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 4px; background: linear-gradient(to right, var(--color-brand) var(--p, 0%), #dbe5f1 var(--p, 0%)); outline-offset: 8px; }
-input[type="range"].slider::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--color-brand); cursor: grab; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
-input[type="range"].slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--color-brand); cursor: grab; }
+input[type="range"].slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 4px; background: linear-gradient(to right, var(--color-sky) var(--p, 0%), #e2e8f0 var(--p, 0%)); outline-offset: 8px; }
+input[type="range"].slider::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--color-sky); cursor: grab; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+input[type="range"].slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--color-sky); cursor: grab; }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }

@@ -8,7 +8,7 @@ for (const c of cases) {
   const r = calculateRoi(c.input);
   if (!r.ok) { if (c.expected !== null) { bad++; console.log("FAIL", c.input, r); } continue; }
   for (const k of Object.keys(c.expected)) {
-    const got = (r as any)[k], exp = c.expected[k];
+    const got = (r as unknown as Record<string, number>)[k], exp = c.expected[k];
     if (Math.abs(got - exp) > 1e-6) { bad++; console.log("FAIL", c.input, k, got, exp); }
   }
 }
