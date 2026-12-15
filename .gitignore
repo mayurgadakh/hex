@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# assignment brief (not for the repo), design exports, tool scratch
+docs/requirements.pdf
+design/
+.playwright-mcp/
+
+# keep the env template
+!.env.example
