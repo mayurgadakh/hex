@@ -65,7 +65,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-10 flex flex-col justify-between gap-3 text-[14px] text-brand sm:flex-row">
-          <p className="flex flex-wrap items-center gap-x-3">{["Privacy Policy", "Terms & Conditions", "Cookie Policy", "DPA"].map((l, i) => <span key={l} className="inline-flex items-center gap-3">{i > 0 && <span aria-hidden="true" className="text-[10px] text-[#64a1e9]">|</span>}<a href="#" onClick={stop} className="transition-colors hover:text-brand-dark hover:underline">{l}</a></span>)}</p>
+          <p className="flex flex-wrap items-center gap-x-3">{["Privacy Policy", "Terms & Conditions", "Cookie Policy", "DPA"].map((l, i) => <span key={l} className="inline-flex items-center gap-3">{i > 0 && <span aria-hidden="true" className="text-[10px] text-[#64a1e9]">|</span>}<a href="#" onClick={stop} className="inline-block py-2 transition-colors hover:text-brand-dark hover:underline">{l}</a></span>)}</p>
           <p>© KlearStack 2026</p>
         </div>
         <p aria-hidden="true" className="-mb-[0.18em] mt-6 select-none overflow-hidden whitespace-nowrap text-center text-[19vw] font-bold leading-[0.85] text-transparent md:mt-4 md:text-[200px]" style={{ backgroundImage: "linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0))", WebkitBackgroundClip: "text", backgroundClip: "text", maxHeight: "0.78em" }}>Lorem Ipsu</p>
